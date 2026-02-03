@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Poppins", cursive;
+  background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+.hidden { display: none; }
+
+h1 { color: #ff4d88; }
+p { color: #555; }
+
+button {
+  padding: 12px 22px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+  position: absolute;
+}
+
+textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid #ffd6e8;
+  padding: 10px;
+  margin-top: 10px;
+  font-family: inherit;
+}
+
+.polaroid {
+  background: white;
+  padding: 10px;
+  margin: 10px auto;
+  width: 200px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transform: rotate(-2deg);
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.heart {
+  position: fixed;
+  color: pink;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h1>Will you be my Valentine? 💘</h1>
+  <p>No pressure. (Actually yes.)</p>
+  <button id="yesBtn">YES 💕</button>
+  <button id="noBtn">No 🙄</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1>YAY 🥰</h1>
+
+  <div class="polaroid">
+    <img src="photo1.png">
+  </div>
+  <div class="polaroid">
+    <img src="photo2.png">
+  </div>
+  <div class="polaroid">
+    <img src="photo3.png">
+  </div>
+
+  <p><strong>Your favorite memory of us?</strong></p>
+  <textarea id="memory" rows="3"></textarea>
+
+  <p><strong>What do you want to do on Valentine’s Day?</strong></p>
+  <textarea id="plan" rows="3"></textarea>
+
+  <button onclick="sendEmail()">Send 💌</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+  alert(["Nice try 😏", "Absolutely not.", "You thought? 💀", "Aww Sharma ji"][Math.floor(Math.random()*3)]);
+});
+
+yesBtn.onclick = () => {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+};
+
+function sendEmail() {
+  const memory = document.getElementById("memory").value;
+  const plan = document.getElementById("plan").value;
+
+  const subject = encodeURIComponent("Valentine Answers 💕");
+  const body = encodeURIComponent(
+    "Favorite memory:\n" + memory +
+    "\n\nValentine’s plan:\n" + plan
+  );
+
+  const gmailURL =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    "&to=arpitakshrwn@gmail.com" +
+    "&su=" + subject +
+    "&body=" + body;
+
+  window.open(gmailURL, "_blank");
+}
+
+
+// floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}, 500);
+</script>
+
+</body>
+</html>
